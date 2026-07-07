@@ -1,0 +1,6 @@
+{
+  "name": "Premium Barbershop Gaithersburg",
+  "description": "A luxury barbershop in Downtown Gaithersburg, MD, featuring a persistent online appointment booking system and an AI hair & beard style advisor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

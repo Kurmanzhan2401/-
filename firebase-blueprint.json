@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "An appointment booked at the Sovereign Barbershop",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "description": "The client's full name" },
+        "clientEmail": { "type": "string", "format": "email", "description": "The client's email address" },
+        "clientPhone": { "type": "string", "description": "The client's phone number" },
+        "barberId": { "type": "string", "description": "The identifier of the selected barber" },
+        "barberName": { "type": "string", "description": "The name of the selected barber" },
+        "serviceId": { "type": "string", "description": "The identifier of the selected service" },
+        "serviceName": { "type": "string", "description": "The name of the selected service" },
+        "price": { "type": "number", "description": "The price of the service" },
+        "date": { "type": "string", "description": "The date of the appointment (YYYY-MM-DD)" },
+        "time": { "type": "string", "description": "The time slot of the appointment" },
+        "notes": { "type": "string", "description": "Custom styling notes or special instructions" },
+        "status": { "type": "string", "enum": ["Confirmed", "Completed", "Cancelled"], "description": "The status of the booking" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when booking was created" }
+      },
+      "required": ["clientName", "clientEmail", "clientPhone", "barberId", "barberName", "serviceId", "serviceName", "price", "date", "time", "status", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A customer review left by a guest",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "description": "The client's name" },
+        "rating": { "type": "number", "description": "The rating score (1-5)" },
+        "text": { "type": "string", "description": "The review text content" },
+        "service": { "type": "string", "description": "The name of the service received" },
+        "date": { "type": "string", "description": "The date of the review (YYYY-MM-DD)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when review was created" }
+      },
+      "required": ["clientName", "rating", "text", "service", "date", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Customer appointment roster"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Ledger of guest experiences and feedback"
+    }
+  }
+}
